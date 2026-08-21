@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Generalized Process Capability Indices under Hybrid Type-II Censoring</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Generalized Process Capability Indices
+under Hybrid Type-II Censoring</h1>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>The <strong><code>gpcihybridII</code></strong> package provides a
+comprehensive, generalized framework for estimating, computing, and
+validating Generalized Process Capability Indices (GPCIs) under
+<strong>Hybrid Type-II censored lifetime data</strong>.</p>
+<p>Under Hybrid Type-II censoring (Childs et al., 2003; Balakrishnan
+&amp; Kundu, 2013), <span class="math inline">\(n\)</span> identical
+units are placed on life test with a pre-fixed target number of failures
+<span class="math inline">\(r \in \{1, \dots, n\}\)</span> and a
+pre-fixed censoring time <span class="math inline">\(T_0\)</span> (<span class="math inline">\(t_c\)</span>). The experiment terminates at <span class="math inline">\(T^* = \max(X_{r:n}, T_0)\)</span>.</p>
+<p>The package: 1. Fits distribution parameters under Hybrid Type-II
+censored data using Maximum Likelihood Estimation via the
+<code>MleCensoR</code> package (<code>mle_hybrid_type2</code>). 2.
+Evaluates classical capability indices (<span class="math inline">\(C_p,
+C_{pk}, C_{pm}, C_{pmk}, C_p(u, v)\)</span>) and generalized capability
+indices from literature (<span class="math inline">\(C_{py}, S_{pmk},
+C_{pTk}, C_{pc}, CN_{pmc}, CN_{pmkc}, CN_{pk}\)</span>). 3. Calculates
+parametric and non-parametric bootstrap confidence intervals
+(Percentile, Normal, Basic, BCp, BCa, Studentized) at 90 percent, 95
+percent, and 99 percent confidence levels. 4. Computes performance
+metrics (Standard Errors, Bias, MSE) and Coverage Probabilities for
+model parameters and capability indices. 5. Integrates goodness-of-fit
+testing for Hybrid Type-II censored data via the <code>gofPHCS</code>
+package.</p>
+<hr />
+</div>
+<div id="example-1-analysis-with-exponential-distribution" class="section level2">
+<h2>Example 1: Analysis with Exponential Distribution</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(gpcihybridII)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co"># 1. Define Exponential distribution</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>dist_exp <span class="ot">&lt;-</span> <span class="fu">dist_exponential</span>(<span class="at">rate =</span> <span class="dv">1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co"># 2. Observed failure times under Hybrid Type-II censoring</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co"># Total units n = 10, target failures r = 3, censoring time tc = 1.0</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>x_data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.18</span>, <span class="fl">0.42</span>, <span class="fl">0.75</span>, <span class="fl">0.95</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co"># 3. Process Capability Analysis</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">capability_hybrid2</span>(</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>  <span class="at">x =</span> x_data, <span class="at">r =</span> <span class="dv">3</span>, <span class="at">tc =</span> <span class="fl">1.0</span>, <span class="at">n =</span> <span class="dv">10</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>  <span class="at">distribution =</span> dist_exp,</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>  <span class="at">USL =</span> <span class="fl">3.0</span>, <span class="at">LSL =</span> <span class="fl">0.0</span>, <span class="at">target =</span> <span class="fl">1.5</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>  <span class="at">indices =</span> <span class="fu">c</span>(<span class="st">&quot;Cpy&quot;</span>, <span class="st">&quot;Spmk&quot;</span>, <span class="st">&quot;CpTk&quot;</span>, <span class="st">&quot;Cpc&quot;</span>, <span class="st">&quot;CNpmc&quot;</span>, <span class="st">&quot;CNpmkc&quot;</span>, <span class="st">&quot;Cp&quot;</span>, <span class="st">&quot;Cpk&quot;</span>, <span class="st">&quot;Cpm&quot;</span>, <span class="st">&quot;Cpmk&quot;</span>),</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>  <span class="at">mode =</span> <span class="st">&quot;moments&quot;</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>)</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="fu">print</span>(fit)</span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt; --- Process Capability Analysis (Hybrid Type-II Censored Data) ---</span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; Distribution:  Exponential </span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="co">#&gt; Parameters:    rate = 0.4819 </span></span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; Hybrid Scheme: n = 10 , r = 3 , tc = 1 , failures = 4 </span></span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a><span class="co">#&gt; Spec Limits:  LSL = 0 , USL = 3 , Target = 1.5 </span></span>
+<span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a><span class="co">#&gt; Mode:          moments </span></span>
+<span id="cb1-25"><a href="#cb1-25" tabindex="-1"></a><span class="co">#&gt; Expected Nonconforming (p_hat):  23.5561 %</span></span>
+<span id="cb1-26"><a href="#cb1-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-27"><a href="#cb1-27" tabindex="-1"></a><span class="co">#&gt; Point Estimates of Capability Indices:</span></span>
+<span id="cb1-28"><a href="#cb1-28" tabindex="-1"></a><span class="co">#&gt;    Cpy   Spmk   CpTk    Cpc  CNpmc CNpmkc     Cp    Cpk    Cpm   Cpmk </span></span>
+<span id="cb1-29"><a href="#cb1-29" tabindex="-1"></a><span class="co">#&gt; 0.7665 0.3810 0.9446 0.0115 0.2004 0.2004 0.2420 0.1496 0.2332 0.1441</span></span></code></pre></div>
+<hr />
+</div>
+<div id="example-2-bootstrap-confidence-intervals" class="section level2">
+<h2>Example 2: Bootstrap Confidence Intervals</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Compute Bootstrap CIs at 90%, 95%, and 99% confidence levels</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>ci_res <span class="ot">&lt;-</span> <span class="fu">boot_ci_hybrid2</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">fit =</span> fit,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">B =</span> <span class="dv">50</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.05</span>, <span class="fl">0.01</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;percentile&quot;</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;parametric&quot;</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>)</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="fu">print</span>(ci_res)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; --- Hybrid Type-II Bootstrap Confidence Intervals ---</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; Bootstrap Type:    parametric </span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; CI Method:         percentile </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; Replicates (B):    50 </span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; Performance Summary (Standard Error, Bias, MSE):</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; Parameters:</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;      item estimate     se   bias    mse</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt; rate rate   0.4819 0.2086 0.0346 0.0438</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt; Capability Indices:</span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt;          item estimate     se    bias    mse</span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt; Cpy       Cpy   0.7665 0.1319 -0.0146 0.0173</span></span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt; Spmk     Spmk   0.3810 0.1203  0.0038 0.0142</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt; CpTk     CpTk   0.9446 0.1557 -0.2201 0.0722</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt; Cpc       Cpc   0.0115 0.0140  0.0045 0.0002</span></span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt; CNpmc   CNpmc   0.2004 0.0587 -0.0015 0.0034</span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt; CNpmkc CNpmkc   0.2004 0.0587 -0.0015 0.0034</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co">#&gt; Cp         Cp   0.2420 0.1047  0.0174 0.0111</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a><span class="co">#&gt; Cpk       Cpk   0.1496 0.1526  0.0026 0.0228</span></span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt; Cpm       Cpm   0.2332 0.1017  0.0131 0.0103</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt; Cpmk     Cpmk   0.1441 0.1465  0.0054 0.0211</span></span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt; Confidence Intervals (90%, 95%, 99%):</span></span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a><span class="co">#&gt;         type  index estimate     method bootstrap_type alpha conf_level   lower</span></span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a><span class="co">#&gt; 1       GPCI    Cpy   0.7665 percentile     parametric  0.10        90%  0.5089</span></span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="co">#&gt; 2       GPCI    Cpy   0.7665 percentile     parametric  0.05        95%  0.4875</span></span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a><span class="co">#&gt; 3       GPCI    Cpy   0.7665 percentile     parametric  0.01        99%  0.4710</span></span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a><span class="co">#&gt; 4       GPCI   Spmk   0.3810 percentile     parametric  0.10        90%  0.1922</span></span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a><span class="co">#&gt; 5       GPCI   Spmk   0.3810 percentile     parametric  0.05        95%  0.1809</span></span>
+<span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a><span class="co">#&gt; 6       GPCI   Spmk   0.3810 percentile     parametric  0.01        99%  0.1727</span></span>
+<span id="cb2-41"><a href="#cb2-41" tabindex="-1"></a><span class="co">#&gt; 7       GPCI   CpTk   0.9446 percentile     parametric  0.10        90%  0.4402</span></span>
+<span id="cb2-42"><a href="#cb2-42" tabindex="-1"></a><span class="co">#&gt; 8       GPCI   CpTk   0.9446 percentile     parametric  0.05        95%  0.4088</span></span>
+<span id="cb2-43"><a href="#cb2-43" tabindex="-1"></a><span class="co">#&gt; 9       GPCI   CpTk   0.9446 percentile     parametric  0.01        99%  0.3325</span></span>
+<span id="cb2-44"><a href="#cb2-44" tabindex="-1"></a><span class="co">#&gt; 10      GPCI    Cpc   0.0115 percentile     parametric  0.10        90%  0.0055</span></span>
+<span id="cb2-45"><a href="#cb2-45" tabindex="-1"></a><span class="co">#&gt; 11      GPCI    Cpc   0.0115 percentile     parametric  0.05        95%  0.0053</span></span>
+<span id="cb2-46"><a href="#cb2-46" tabindex="-1"></a><span class="co">#&gt; 12      GPCI    Cpc   0.0115 percentile     parametric  0.01        99%  0.0051</span></span>
+<span id="cb2-47"><a href="#cb2-47" tabindex="-1"></a><span class="co">#&gt; 13      GPCI  CNpmc   0.2004 percentile     parametric  0.10        90%  0.1005</span></span>
+<span id="cb2-48"><a href="#cb2-48" tabindex="-1"></a><span class="co">#&gt; 14      GPCI  CNpmc   0.2004 percentile     parametric  0.05        95%  0.0941</span></span>
+<span id="cb2-49"><a href="#cb2-49" tabindex="-1"></a><span class="co">#&gt; 15      GPCI  CNpmc   0.2004 percentile     parametric  0.01        99%  0.0894</span></span>
+<span id="cb2-50"><a href="#cb2-50" tabindex="-1"></a><span class="co">#&gt; 16      GPCI CNpmkc   0.2004 percentile     parametric  0.10        90%  0.1005</span></span>
+<span id="cb2-51"><a href="#cb2-51" tabindex="-1"></a><span class="co">#&gt; 17      GPCI CNpmkc   0.2004 percentile     parametric  0.05        95%  0.0941</span></span>
+<span id="cb2-52"><a href="#cb2-52" tabindex="-1"></a><span class="co">#&gt; 18      GPCI CNpmkc   0.2004 percentile     parametric  0.01        99%  0.0894</span></span>
+<span id="cb2-53"><a href="#cb2-53" tabindex="-1"></a><span class="co">#&gt; 19      GPCI     Cp   0.2420 percentile     parametric  0.10        90%  0.1187</span></span>
+<span id="cb2-54"><a href="#cb2-54" tabindex="-1"></a><span class="co">#&gt; 20      GPCI     Cp   0.2420 percentile     parametric  0.05        95%  0.1115</span></span>
+<span id="cb2-55"><a href="#cb2-55" tabindex="-1"></a><span class="co">#&gt; 21      GPCI     Cp   0.2420 percentile     parametric  0.01        99%  0.1062</span></span>
+<span id="cb2-56"><a href="#cb2-56" tabindex="-1"></a><span class="co">#&gt; 22      GPCI    Cpk   0.1496 percentile     parametric  0.10        90% -0.0970</span></span>
+<span id="cb2-57"><a href="#cb2-57" tabindex="-1"></a><span class="co">#&gt; 23      GPCI    Cpk   0.1496 percentile     parametric  0.05        95% -0.1115</span></span>
+<span id="cb2-58"><a href="#cb2-58" tabindex="-1"></a><span class="co">#&gt; 24      GPCI    Cpk   0.1496 percentile     parametric  0.01        99% -0.1220</span></span>
+<span id="cb2-59"><a href="#cb2-59" tabindex="-1"></a><span class="co">#&gt; 25      GPCI    Cpm   0.2332 percentile     parametric  0.10        90%  0.0997</span></span>
+<span id="cb2-60"><a href="#cb2-60" tabindex="-1"></a><span class="co">#&gt; 26      GPCI    Cpm   0.2332 percentile     parametric  0.05        95%  0.0926</span></span>
+<span id="cb2-61"><a href="#cb2-61" tabindex="-1"></a><span class="co">#&gt; 27      GPCI    Cpm   0.2332 percentile     parametric  0.01        99%  0.0877</span></span>
+<span id="cb2-62"><a href="#cb2-62" tabindex="-1"></a><span class="co">#&gt; 28      GPCI   Cpmk   0.1441 percentile     parametric  0.10        90% -0.0814</span></span>
+<span id="cb2-63"><a href="#cb2-63" tabindex="-1"></a><span class="co">#&gt; 29      GPCI   Cpmk   0.1441 percentile     parametric  0.05        95% -0.0927</span></span>
+<span id="cb2-64"><a href="#cb2-64" tabindex="-1"></a><span class="co">#&gt; 30      GPCI   Cpmk   0.1441 percentile     parametric  0.01        99% -0.1006</span></span>
+<span id="cb2-65"><a href="#cb2-65" tabindex="-1"></a><span class="co">#&gt; 31 Parameter   rate   0.4819 percentile     parametric  0.10        90%  0.2364</span></span>
+<span id="cb2-66"><a href="#cb2-66" tabindex="-1"></a><span class="co">#&gt; 32 Parameter   rate   0.4819 percentile     parametric  0.05        95%  0.2219</span></span>
+<span id="cb2-67"><a href="#cb2-67" tabindex="-1"></a><span class="co">#&gt; 33 Parameter   rate   0.4819 percentile     parametric  0.01        99%  0.2115</span></span>
+<span id="cb2-68"><a href="#cb2-68" tabindex="-1"></a><span class="co">#&gt;     upper  width</span></span>
+<span id="cb2-69"><a href="#cb2-69" tabindex="-1"></a><span class="co">#&gt; 1  0.9362 0.4273</span></span>
+<span id="cb2-70"><a href="#cb2-70" tabindex="-1"></a><span class="co">#&gt; 2  0.9460 0.4585</span></span>
+<span id="cb2-71"><a href="#cb2-71" tabindex="-1"></a><span class="co">#&gt; 3  0.9656 0.4946</span></span>
+<span id="cb2-72"><a href="#cb2-72" tabindex="-1"></a><span class="co">#&gt; 4  0.5731 0.3808</span></span>
+<span id="cb2-73"><a href="#cb2-73" tabindex="-1"></a><span class="co">#&gt; 5  0.5803 0.3994</span></span>
+<span id="cb2-74"><a href="#cb2-74" tabindex="-1"></a><span class="co">#&gt; 6  0.5819 0.4092</span></span>
+<span id="cb2-75"><a href="#cb2-75" tabindex="-1"></a><span class="co">#&gt; 7  0.9574 0.5172</span></span>
+<span id="cb2-76"><a href="#cb2-76" tabindex="-1"></a><span class="co">#&gt; 8  0.9798 0.5710</span></span>
+<span id="cb2-77"><a href="#cb2-77" tabindex="-1"></a><span class="co">#&gt; 9  0.9933 0.6608</span></span>
+<span id="cb2-78"><a href="#cb2-78" tabindex="-1"></a><span class="co">#&gt; 10 0.0414 0.0359</span></span>
+<span id="cb2-79"><a href="#cb2-79" tabindex="-1"></a><span class="co">#&gt; 11 0.0477 0.0425</span></span>
+<span id="cb2-80"><a href="#cb2-80" tabindex="-1"></a><span class="co">#&gt; 12 0.0780 0.0729</span></span>
+<span id="cb2-81"><a href="#cb2-81" tabindex="-1"></a><span class="co">#&gt; 13 0.2876 0.1871</span></span>
+<span id="cb2-82"><a href="#cb2-82" tabindex="-1"></a><span class="co">#&gt; 14 0.2924 0.1983</span></span>
+<span id="cb2-83"><a href="#cb2-83" tabindex="-1"></a><span class="co">#&gt; 15 0.3008 0.2113</span></span>
+<span id="cb2-84"><a href="#cb2-84" tabindex="-1"></a><span class="co">#&gt; 16 0.2876 0.1871</span></span>
+<span id="cb2-85"><a href="#cb2-85" tabindex="-1"></a><span class="co">#&gt; 17 0.2924 0.1983</span></span>
+<span id="cb2-86"><a href="#cb2-86" tabindex="-1"></a><span class="co">#&gt; 18 0.3008 0.2113</span></span>
+<span id="cb2-87"><a href="#cb2-87" tabindex="-1"></a><span class="co">#&gt; 19 0.4557 0.3370</span></span>
+<span id="cb2-88"><a href="#cb2-88" tabindex="-1"></a><span class="co">#&gt; 20 0.4808 0.3693</span></span>
+<span id="cb2-89"><a href="#cb2-89" tabindex="-1"></a><span class="co">#&gt; 21 0.5581 0.4519</span></span>
+<span id="cb2-90"><a href="#cb2-90" tabindex="-1"></a><span class="co">#&gt; 22 0.3344 0.4315</span></span>
+<span id="cb2-91"><a href="#cb2-91" tabindex="-1"></a><span class="co">#&gt; 23 0.3344 0.4460</span></span>
+<span id="cb2-92"><a href="#cb2-92" tabindex="-1"></a><span class="co">#&gt; 24 0.3344 0.4564</span></span>
+<span id="cb2-93"><a href="#cb2-93" tabindex="-1"></a><span class="co">#&gt; 25 0.4272 0.3275</span></span>
+<span id="cb2-94"><a href="#cb2-94" tabindex="-1"></a><span class="co">#&gt; 26 0.4402 0.3476</span></span>
+<span id="cb2-95"><a href="#cb2-95" tabindex="-1"></a><span class="co">#&gt; 27 0.4608 0.3732</span></span>
+<span id="cb2-96"><a href="#cb2-96" tabindex="-1"></a><span class="co">#&gt; 28 0.3331 0.4145</span></span>
+<span id="cb2-97"><a href="#cb2-97" tabindex="-1"></a><span class="co">#&gt; 29 0.3336 0.4263</span></span>
+<span id="cb2-98"><a href="#cb2-98" tabindex="-1"></a><span class="co">#&gt; 30 0.3343 0.4349</span></span>
+<span id="cb2-99"><a href="#cb2-99" tabindex="-1"></a><span class="co">#&gt; 31 0.9073 0.6710</span></span>
+<span id="cb2-100"><a href="#cb2-100" tabindex="-1"></a><span class="co">#&gt; 32 0.9574 0.7355</span></span>
+<span id="cb2-101"><a href="#cb2-101" tabindex="-1"></a><span class="co">#&gt; 33 1.1113 0.8998</span></span></code></pre></div>
+<hr />
+</div>
+<div id="example-3-diagnostics-and-performance-evaluation" class="section level2">
+<h2>Example 3: Diagnostics and Performance Evaluation</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>diag_res <span class="ot">&lt;-</span> <span class="fu">compute_diagnostics_hybrid2</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">fit =</span> fit,</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">true_params =</span> <span class="fu">c</span>(<span class="at">rate =</span> <span class="dv">1</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">B =</span> <span class="dv">30</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="fu">print</span>(diag_res)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; --- Performance Diagnostics (Hybrid Type-II Censored Data) ---</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; Bootstrap Replicates (B): 30 </span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; Model Parameters Summary:</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;      Estimate   SE   Bias    MSE</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; rate   0.4819 0.21 0.0386 0.2684</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; Parameter Empirical Coverage:</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;      X90. X95. X99.</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; rate    0    0    1</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; Process Capability Indices Summary:</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;        Estimate     SE    Bias    MSE</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; Cpy      0.7665 0.1092 -0.0067 0.0116</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt; Spmk     0.3810 0.1055  0.0049 0.0108</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; CpTk     0.9446 0.1496 -0.1924 0.0586</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; Cpc      0.0115 0.0222  0.0057 0.0005</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; CNpmc    0.2004 0.0514  0.0002 0.0026</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; CNpmkc   0.2004 0.0514  0.0002 0.0026</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt; Cp       0.2420 0.1055  0.0194 0.0111</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt; Cpk      0.1496 0.1384  0.0067 0.0186</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt; Cpm      0.2332 0.0929  0.0129 0.0085</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt; Cpmk     0.1441 0.1349  0.0071 0.0176</span></span></code></pre></div>
+<hr />
+</div>
+<div id="example-4-goodness-of-fit-testing" class="section level2">
+<h2>Example 4: Goodness-of-Fit Testing</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>gof_res <span class="ot">&lt;-</span> <span class="fu">gof_test_hybrid2</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="at">fit =</span> fit,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">p.method =</span> <span class="st">&quot;montecarlo&quot;</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">nsim =</span> <span class="dv">30</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>)</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="fu">print</span>(gof_res)</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; --- Goodness-of-Fit Test (Hybrid Type-II Censored Data) ---</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; Distribution:  Exponential </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; Test Method:   Monte Carlo Test (30 replicates) (KSII for hybridII scheme) </span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; Statistic:     KSII = 0.3268 </span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; p-value:       1</span></span></code></pre></div>
+<hr />
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<ul>
+<li>Alotaibi, N., Dey, S., &amp; Saha, M. (2022). Estimation and
+Confidence Intervals of a New PCI <span class="math inline">\(CN_{pmc}\)</span> for Logistic-Exponential
+Distribution. <em>Journal of Mathematics</em>, 2022, 3135264. <a href="https://doi.org/10.1155/2022/3135264" class="uri">https://doi.org/10.1155/2022/3135264</a></li>
+<li>Balakrishnan, N., &amp; Kundu, D. (2013). Hybrid censoring: models,
+methods and applications. <em>Naval Research Logistics</em>, 60(5),
+359-385. <a href="https://doi.org/10.1002/nav.21545" class="uri">https://doi.org/10.1002/nav.21545</a></li>
+<li>Childs, A., Chandrasekar, B., Balakrishnan, N., &amp; Kundu, D.
+(2003). Exact likelihood inference for Type-I and Type-II hybrid
+censored data from the exponential distribution. <em>Annals of the
+Institute of Statistical Mathematics</em>, 55(2), 319-330. <a href="https://doi.org/10.1007/BF02517803" class="uri">https://doi.org/10.1007/BF02517803</a></li>
+<li>Dey, S., &amp; Saha, M. (2019). Assessing the process capability
+index <span class="math inline">\(S_{pmk}\)</span> for Gompertz
+distribution. <em>Quality and Reliability Engineering
+International</em>, 35(8), 2639-2661. <a href="https://doi.org/10.1007/s41872-019-00081-4" class="uri">https://doi.org/10.1007/s41872-019-00081-4</a></li>
+<li>Maiti, S. S., Saha, M., &amp; Nanda, A. K. (2010). On generalizing
+process capability indices. <em>International Journal of Quality &amp;
+Reliability Management</em>, 27(6), 704-715. <a href="https://doi.org/10.1080/16843703.2010.11673233" class="uri">https://doi.org/10.1080/16843703.2010.11673233</a></li>
+<li>Saha, M., Dey, S., &amp; Maiti, S. S. (2018). Classical and Bayesian
+inference of <span class="math inline">\(C_{py}\)</span> for Lindley
+distribution. <em>Quality Technology &amp; Quantitative Management</em>,
+15(6), 724-746. <a href="https://doi.org/10.1080/21681015.2018.1437793" class="uri">https://doi.org/10.1080/21681015.2018.1437793</a></li>
+<li>Saha, M., Dey, S., &amp; Nadarajah, S. (2022). On generalizing
+process capability index <span class="math inline">\(C_{pc}\)</span>.
+<em>Journal of Applied Statistics</em>, 49(14), 3624-3642. <a href="https://doi.org/10.1080/02664763.2021.1971632" class="uri">https://doi.org/10.1080/02664763.2021.1971632</a></li>
+<li>Saha, M., Tripathi, V., &amp; Dey, S. (2024). A new generalized
+process capability index <span class="math inline">\(CN_{pmkc}\)</span>
+under non-normal processes. <em>Communications in Statistics -
+Simulation and Computation</em>. <a href="https://doi.org/10.1142/S021853932450013X" class="uri">https://doi.org/10.1142/S021853932450013X</a></li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
